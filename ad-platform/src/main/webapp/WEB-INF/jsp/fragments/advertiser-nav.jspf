@@ -1,0 +1,44 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="java.util.Map, com.adcloud.platform.util.Html" %>
+<%
+    Map<String, Object> __user = (Map<String, Object>) session.getAttribute("loginUser");
+    String __nav = (String) request.getAttribute("activeNav");
+    String __ctx = request.getContextPath();
+    String __displayName = __user == null ? "" : String.valueOf(__user.get("display_name"));
+    String __merchantName = __user == null || __user.get("merchant_name") == null ? "" : String.valueOf(__user.get("merchant_name"));
+    String __initial = __merchantName.isEmpty() ? (__displayName.isEmpty() ? "A" : __displayName.substring(0, 1)) : __merchantName.substring(0, 1);
+%>
+<aside class="sidebar">
+    <a class="brand" href="<%= __ctx %>/advertiser">
+        <span class="brand-mark">AD</span>
+        <span class="brand-text">
+            <b>ADPULSE</b>
+            <span>广告投放商工作台</span>
+        </span>
+    </a>
+    <div class="side-section">Advertiser Studio</div>
+    <nav class="side-nav" aria-label="投放商导航">
+        <a class="nav-link <%= "dashboard".equals(__nav) ? "active" : "" %>" href="<%= __ctx %>/advertiser">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            投放概览
+        </a>
+        <a class="nav-link <%= "campaigns".equals(__nav) ? "active" : "" %>" href="<%= __ctx %>/advertiser/campaigns">
+            <svg viewBox="0 0 24 24"><path d="M4 10v4l11 5V5L4 10Z"/><path d="M15 8a4 4 0 0 1 0 8"/><path d="M7 14v4"/></svg>
+            我的广告
+        </a>
+        <a class="nav-link" href="<%= __ctx %>/advertiser/campaign/new">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            新建广告
+        </a>
+    </nav>
+    <div class="side-footer">
+        <div class="side-user">
+            <span class="avatar"><%= Html.esc(__initial) %></span>
+            <div>
+                <b><%= Html.esc(__merchantName.isEmpty() ? __displayName : __merchantName) %></b>
+                <span>广告投放商</span>
+            </div>
+        </div>
+        <a class="side-logout" href="<%= __ctx %>/logout">退出登录</a>
+    </div>
+</aside>

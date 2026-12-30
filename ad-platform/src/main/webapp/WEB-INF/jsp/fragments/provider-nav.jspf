@@ -1,0 +1,47 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="java.util.Map, com.adcloud.platform.util.Html" %>
+<%
+    Map<String, Object> __user = (Map<String, Object>) session.getAttribute("loginUser");
+    String __nav = (String) request.getAttribute("activeNav");
+    String __ctx = request.getContextPath();
+    String __displayName = __user == null ? "" : String.valueOf(__user.get("display_name"));
+    String __initial = __displayName.isEmpty() ? "M" : __displayName.substring(0, 1);
+%>
+<aside class="sidebar">
+    <a class="brand" href="<%= __ctx %>/provider">
+        <span class="brand-mark">AD</span>
+        <span class="brand-text">
+            <b>ADPULSE</b>
+            <span>广告位提供者工作台</span>
+        </span>
+    </a>
+    <div class="side-section">Publisher Portal</div>
+    <nav class="side-nav" aria-label="媒体合作方导航">
+        <a class="nav-link <%= "dashboard".equals(__nav) ? "active" : "" %>" href="<%= __ctx %>/provider">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            媒体概览
+        </a>
+        <a class="nav-link <%= "slots".equals(__nav) ? "active" : "" %>" href="<%= __ctx %>/provider/slots">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M8 15h4"/></svg>
+            广告位管理
+        </a>
+        <a class="nav-link <%= "reports".equals(__nav) ? "active" : "" %>" href="<%= __ctx %>/provider/reports">
+            <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+            数据报表
+        </a>
+        <a class="nav-link <%= "settlements".equals(__nav) ? "active" : "" %>" href="<%= __ctx %>/provider/settlements">
+            <svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M16 12h4"/><circle cx="16.5" cy="12" r=".5"/></svg>
+            结算账单
+        </a>
+    </nav>
+    <div class="side-footer">
+        <div class="side-user">
+            <span class="avatar"><%= Html.esc(__initial) %></span>
+            <div>
+                <b><%= Html.esc(__displayName) %></b>
+                <span>广告位提供者</span>
+            </div>
+        </div>
+        <a class="side-logout" href="<%= __ctx %>/logout">退出登录</a>
+    </div>
+</aside>

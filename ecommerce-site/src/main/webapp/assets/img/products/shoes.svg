@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#132943"/>
+      <stop offset=".5" stop-color="#255571"/>
+      <stop offset="1" stop-color="#e59a54"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".76" cy=".26" r=".64">
+      <stop offset="0" stop-color="#ffd08f" stop-opacity=".64"/>
+      <stop offset="1" stop-color="#ffd08f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shoe" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff6e8"/>
+      <stop offset=".5" stop-color="#f1c9a2"/>
+      <stop offset="1" stop-color="#d57a48"/>
+    </linearGradient>
+    <linearGradient id="sole" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffaf2"/>
+      <stop offset="1" stop-color="#e8c6a3"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <rect width="640" height="480" fill="url(#glow)"/>
+  <circle cx="100" cy="372" r="164" fill="#0c1b2f" opacity=".36"/>
+  <circle cx="512" cy="118" r="96" fill="none" stroke="#ffe8c4" stroke-opacity=".2" stroke-width="2"/>
+  <path d="M80 118h88M124 74v88" stroke="#ffe8c4" stroke-opacity=".26" stroke-width="2"/>
+  <ellipse cx="326" cy="408" rx="232" ry="22" fill="#081421" opacity=".5"/>
+  <g transform="rotate(-9 320 255)">
+    <path d="M150 300c0-38 28-62 72-64l64-5c22-23 43-54 68-61 24-7 47 2 62 18 14 14 33 26 58 34 32 10 51 26 51 54v24H150z" fill="url(#shoe)"/>
+    <path d="M150 300c0-38 28-62 72-64l63-5c-9 19-24 35-51 43-39 12-61 10-84 26Z" fill="#fff9f0" opacity=".72"/>
+    <path d="M286 231c44-24 78-23 112-3s60 27 117 46" fill="none" stroke="#cf7545" stroke-width="8" opacity=".58"/>
+    <path d="M246 236c18 3 34 12 44 27M270 222c17 3 31 13 42 27M300 206c12 7 22 18 29 31M340 194c10 9 18 21 25 33" fill="none" stroke="#3bd0b8" stroke-width="7" stroke-linecap="round" opacity=".86"/>
+    <path d="M150 300h430v21c0 23-17 36-40 36H204c-31 0-54-21-54-48Z" fill="url(#sole)"/>
+    <path d="M160 322h412" stroke="#dca97e" stroke-width="3" opacity=".7"/>
+    <path d="M342 366h18M380 366h28M422 366h50" stroke="#ad7951" stroke-width="9" stroke-linecap="round" opacity=".55"/>
+    <path d="M388 228c24 14 53 24 80 31" fill="none" stroke="#fff4e6" stroke-width="6" stroke-linecap="round" opacity=".65"/>
+    <circle cx="409" cy="237" r="15" fill="#2b6070" opacity=".7"/>
+    <path d="M399 237h20M409 227v20" stroke="#fff7eb" stroke-width="4" opacity=".8"/>
+  </g>
+  <g fill="#ffe8c6" opacity=".7">
+    <circle cx="88" cy="102" r="3"/><circle cx="560" cy="344" r="3"/><circle cx="536" cy="92" r="2.5"/>
+  </g>
+  <text x="40" y="446" fill="#fff1de" opacity=".52" font-family="Segoe UI, Arial, sans-serif" font-size="11" letter-spacing="3">STAR MALL · SPORT</text>
+</svg>

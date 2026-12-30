@@ -1,0 +1,8 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<script>
+    document.querySelectorAll('.flash-close').forEach(function (btn) {
+        btn.addEventListener('click', function () { btn.closest('.flash').remove(); });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="java.util.*, java.time.*, java.time.format.*, java.net.URLEncoder, java.nio.charset.StandardCharsets, com.adcloud.common.util.Html" %>
+<%
+    String __ctx = request.getContextPath();
+    String __currentUid = request.getAttribute("currentUid") == null ? "" : String.valueOf(request.getAttribute("currentUid"));
+    String __currentCategory = request.getAttribute("currentCategory") == null ? "" : String.valueOf(request.getAttribute("currentCategory"));
+    String __platformBase = request.getAttribute("platformBase") == null ? "" : String.valueOf(request.getAttribute("platformBase"));
+    String __today = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyy年M月d日 EEEE", Locale.CHINA));
+    String[] __cats = {"科技", "数码", "生活", "运动", "文化", "汽车", "时尚"};
+%>
+<header class="news-header">
+    <div class="news-datebar">
+        <div class="news-wrap datebar-inner">
+            <span><b><%= __today %></b><span class="dot">·</span>晨星新闻，把今天的世界讲清楚</span>
+            <span>独立媒体站点<span class="dot">·</span>独立数据库<span class="dot">·</span>广告精准匹配</span>
+        </div>
+    </div>
+    <div class="news-wrap news-masthead">
+        <a class="news-brand" href="<%= __ctx %>/">
+            <span class="brand-seal">晨</span>
+            <span class="news-brand-text"><b>晨星新闻</b><span>MORNING STAR NEWS</span></span>
+        </a>
+        <nav class="news-cats" aria-label="新闻分类">
+            <a class="<%= __currentCategory == null || __currentCategory.isEmpty() ? "active" : "" %>" href="<%= __ctx %>/">首页</a>
+            <% for (String cat : __cats) { %>
+            <a class="<%= cat.equals(__currentCategory) ? "active" : "" %>"
+               href="<%= __ctx %>/?category=<%= URLEncoder.encode(cat, StandardCharsets.UTF_8) %>"><%= cat %></a>
+            <% } %>
+        </nav>
+        <% if (!__platformBase.isEmpty()) { %>
+        <a class="news-header-link" target="_blank" rel="noopener" href="<%= Html.attr(__platformBase) %>/login?role=SLOT_PROVIDER">媒体合作方入口 ↗</a>
+        <% } %>
+    </div>
+    <div class="news-identity-bar">
+        <div class="news-wrap identity-row">
+            <div class="identity-info">
+                <span class="identity-dot <%= __currentUid.isEmpty() ? "off" : "" %>"></span>
+                <% if (!__currentUid.isEmpty()) { %>
+                <span>已关联电商访客 <span class="uid-chip"><%= Html.esc(__currentUid) %></span></span>
+                <span>广告平台将根据你在星选商城的浏览兴趣返回相关广告</span>
+                <% } else { %>
+                <span><b>尚未关联电商身份</b>，广告位暂时不会展示精准广告</span>
+                <span>可输入星选商城访客标识，或从商城商品页点击「去媒体看专属广告」</span>
+                <% } %>
+            </div>
+            <form class="uid-form" method="get" action="<%= Html.attr(request.getRequestURI()) %>">
+                <%
+                    Map<String, String[]> __params = request.getParameterMap();
+                    for (Map.Entry<String, String[]> __e : __params.entrySet()) {
+                        if ("uid".equals(__e.getKey())) continue;
+                        for (String __v : __e.getValue()) {
+                %>
+                <input type="hidden" name="<%= Html.attr(__e.getKey()) %>" value="<%= Html.attr(__v) %>">
+                <%
+                        }
+                    }
+                %>
+                <input type="text" name="uid" value="<%= Html.attr(__currentUid) %>" placeholder="输入访客标识，如 u_demo_lin"
+                       pattern="[A-Za-z0-9_.@\-]{1,64}" title="1-64 位字母、数字、下划线、点、@ 或短横线" required>
+                <button type="submit"><%= __currentUid.isEmpty() ? "关联身份" : "切换身份" %></button>
+            </form>
+        </div>
+    </div>
+</header>

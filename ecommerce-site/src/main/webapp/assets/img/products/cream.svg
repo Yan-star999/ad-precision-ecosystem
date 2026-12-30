@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#efe6cf"/>
+      <stop offset=".55" stop-color="#ddc7a3"/>
+      <stop offset="1" stop-color="#b7936b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".78" cy=".18" r=".65">
+      <stop offset="0" stop-color="#fffdf4" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#fffdf4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="jar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff8e9"/>
+      <stop offset=".48" stop-color="#e8d6b8"/>
+      <stop offset="1" stop-color="#92765a"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffdf8"/>
+      <stop offset=".7" stop-color="#f3e8d6"/>
+      <stop offset="1" stop-color="#d8c5a9"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <rect width="640" height="480" fill="url(#glow)"/>
+  <circle cx="120" cy="378" r="160" fill="#94734d" opacity=".18"/>
+  <circle cx="516" cy="122" r="94" fill="none" stroke="#fffdf6" stroke-opacity=".6" stroke-width="2"/>
+  <circle cx="516" cy="122" r="60" fill="none" stroke="#fffdf6" stroke-opacity=".35" stroke-width="2"/>
+  <ellipse cx="322" cy="404" rx="175" ry="19" fill="#735435" opacity=".22"/>
+  <g>
+    <rect x="213" y="162" width="220" height="204" rx="34" fill="url(#jar)"/>
+    <ellipse cx="323" cy="176" rx="110" ry="38" fill="#fff8ea"/>
+    <ellipse cx="323" cy="170" rx="94" ry="29" fill="url(#cream)"/>
+    <path d="M264 166c29-21 89-21 118 0-16 19-41 27-59 27s-43-8-59-27Z" fill="#fffdf8" opacity=".88"/>
+    <path d="M236 214c22 11 46 15 87 15s65-4 87-15" fill="none" stroke="#fff8e9" stroke-width="4" opacity=".6"/>
+    <rect x="247" y="232" width="150" height="86" rx="13" fill="#f7ead4" opacity=".72"/>
+    <text x="272" y="268" fill="#7b6044" font-family="Georgia, serif" font-size="24" font-weight="700">CAMELLIA</text>
+    <text x="283" y="288" fill="#917759" font-family="Segoe UI, Arial, sans-serif" font-size="9" letter-spacing="2.4">RICH CREAM</text>
+    <path d="M246 414c34 8 118 8 154 0" fill="none" stroke="#fff8ea" stroke-width="3" opacity=".55"/>
+  </g>
+  <g transform="rotate(-14 142 388)">
+    <path d="M108 382c22-16 44-16 66 0-20 18-44 18-66 0Z" fill="#fffdf6" opacity=".8"/>
+    <path d="M128 390c16-18 44-34 73-27-11 25-39 39-73 27Z" fill="#fffdf6" opacity=".65"/>
+  </g>
+  <g fill="#fffdf5" opacity=".8">
+    <circle cx="88" cy="116" r="3.5"/><circle cx="558" cy="334" r="3"/><circle cx="506" cy="236" r="2.5"/>
+  </g>
+  <text x="40" y="446" fill="#fffdf5" opacity=".78" font-family="Segoe UI, Arial, sans-serif" font-size="11" letter-spacing="3">STAR MALL · BEAUTY</text>
+</svg>

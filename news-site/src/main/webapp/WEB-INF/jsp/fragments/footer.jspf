@@ -1,0 +1,33 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="com.adcloud.common.util.Html" %>
+<%
+    String __ctx = request.getContextPath();
+    String __platformBase = request.getAttribute("platformBase") == null ? "" : String.valueOf(request.getAttribute("platformBase"));
+%>
+<footer class="news-footer">
+    <div class="news-wrap">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand-line">
+                    <span class="brand-seal">晨</span>
+                    <b>晨星新闻</b>
+                </div>
+                <p class="footer-desc">晨星新闻是「多站点广告精准投放生态圈」中的独立媒体会员。本站拥有独立 MySQL 数据库与独立 WAR，只通过带签名的开放 API 向广告平台请求广告、回传曝光与点击。</p>
+            </div>
+            <div class="footer-links">
+                <a href="<%= __ctx %>/">新闻首页</a>
+                <% if (!__platformBase.isEmpty()) { %>
+                <a target="_blank" rel="noopener" href="<%= Html.attr(__platformBase) %>/login?role=SLOT_PROVIDER">广告位提供者后台 ↗</a>
+                <a target="_blank" rel="noopener" href="<%= Html.attr(__platformBase) %>/">广告平台 ↗</a>
+                <% } %>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© <%= java.time.LocalDate.now().getYear() %> 晨星新闻 · 媒体站点独立运营</span>
+            <span>MORNING STAR NEWS · 让阅读更有分量</span>
+        </div>
+    </div>
+</footer>
+<script src="<%= __ctx %>/assets/js/ads.js"></script>
+</body>
+</html>

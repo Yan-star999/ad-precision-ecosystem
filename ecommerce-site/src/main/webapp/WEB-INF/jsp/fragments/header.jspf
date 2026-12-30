@@ -1,0 +1,48 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="java.util.Map, com.adcloud.common.util.Html" %>
+<%
+    Map<String, Object> __shopper = (Map<String, Object>) request.getAttribute("currentShopper");
+    String __ctx = request.getContextPath();
+    String __visitorKey = String.valueOf(request.getAttribute("visitorKey") == null ? "" : request.getAttribute("visitorKey"));
+    String __previewNews = (String) request.getAttribute("previewNews");
+    String __previewFeed = (String) request.getAttribute("previewFeed");
+    String __previewVideo = (String) request.getAttribute("previewVideo");
+    String __keyword = request.getAttribute("keyword") == null ? "" : String.valueOf(request.getAttribute("keyword"));
+%>
+<header class="site-head">
+    <div class="wrap nav-main">
+        <a class="brand" href="<%= __ctx %>/">
+            <span class="brand-mark">S</span>
+            <span class="brand-text"><b>星选商城</b><span>STARMALL · SELECT</span></span>
+        </a>
+        <form class="search-form" method="get" action="<%= __ctx %>/">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input name="q" value="<%= Html.attr(__keyword) %>" placeholder="搜索好物、品牌或分类…">
+            <button type="submit">搜索</button>
+        </form>
+        <nav class="top-nav">
+            <a class="nav-hide-mobile" href="<%= __ctx %>/">首页</a>
+            <a href="<%= __ctx %>/footprints">我的足迹</a>
+            <a class="nav-hide-mobile" href="<%= __ctx %>/merchant">商家中心</a>
+            <% if (__shopper != null) { %>
+            <a class="user-link" href="<%= __ctx %>/footprints"><span><%= Html.esc(String.valueOf(__shopper.get("display_name")).substring(0, 1)) %></span><%= Html.esc(__shopper.get("display_name")) %></a>
+            <a href="<%= __ctx %>/logout">退出</a>
+            <% } else { %>
+            <a class="user-link" href="<%= __ctx %>/login">登录 / 切换身份</a>
+            <% } %>
+        </nav>
+    </div>
+    <div class="identity-strip">
+        <div class="wrap identity-main">
+            <span class="identity-pill"><%= __shopper != null ? "当前登录用户 · " + Html.esc(__shopper.get("display_name")) : "当前游客身份" %></span>
+            <span>跨站访客标识 <span class="identity-key"><%= Html.esc(__visitorKey) %></span></span>
+            <span>你在商城的商品浏览会实时上报广告平台，用于媒体精准广告匹配。</span>
+            <div class="preview-links">
+                <span>去媒体看看我的专属广告 →</span>
+                <% if (__previewNews != null && !__previewNews.isEmpty()) { %><a class="preview-link" target="_blank" rel="noopener" href="<%= Html.attr(__previewNews) %>">晨星新闻</a><% } %>
+                <% if (__previewFeed != null && !__previewFeed.isEmpty()) { %><a class="preview-link" target="_blank" rel="noopener" href="<%= Html.attr(__previewFeed) %>">闪光微博</a><% } %>
+                <% if (__previewVideo != null && !__previewVideo.isEmpty()) { %><a class="preview-link" target="_blank" rel="noopener" href="<%= Html.attr(__previewVideo) %>">映界视频</a><% } %>
+            </div>
+        </div>
+    </div>
+</header>

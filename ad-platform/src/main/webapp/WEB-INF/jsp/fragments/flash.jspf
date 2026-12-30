@@ -1,0 +1,16 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="com.adcloud.platform.util.Html" %>
+<%
+    String __flashMessage = (String) session.getAttribute("flash");
+    String __flashType = (String) session.getAttribute("flashType");
+    if (__flashMessage != null) {
+        session.removeAttribute("flash");
+        session.removeAttribute("flashType");
+        String __flashLabel = "success".equals(__flashType) ? "操作成功"
+                : ("warning".equals(__flashType) ? "请注意" : "操作未完成");
+%>
+<div class="flash flash-<%= Html.esc(__flashType == null ? "warning" : __flashType) %>" role="status">
+    <div><strong><%= __flashLabel %>：</strong><%= Html.esc(__flashMessage) %></div>
+    <button class="flash-close" type="button" aria-label="关闭提示">×</button>
+</div>
+<% } %>

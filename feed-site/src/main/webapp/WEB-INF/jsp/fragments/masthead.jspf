@@ -1,0 +1,53 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="java.util.*, com.adcloud.common.util.Html" %>
+<%
+    String __ctx = request.getContextPath();
+    String __uid = request.getAttribute("currentUid") == null ? "" : String.valueOf(request.getAttribute("currentUid"));
+    String __platformBase = request.getAttribute("platformBase") == null ? "" : String.valueOf(request.getAttribute("platformBase"));
+%>
+<header class="flash-head">
+    <div class="flash-wrap flash-mast">
+        <a class="flash-brand" href="<%= __ctx %>/">
+            <span class="flash-mark">闪</span>
+            <span><b>闪光</b><small>FLASH · NOW</small></span>
+        </a>
+        <nav class="flash-links" aria-label="闪光导航">
+            <a class="active" href="<%= __ctx %>/">首页</a>
+            <a href="#feed">发现</a>
+            <a href="#trending">热搜</a>
+        </nav>
+        <% if (!__platformBase.isEmpty()) { %>
+        <a class="flash-head-link" style="margin-left:auto" target="_blank" rel="noopener" href="<%= Html.attr(__platformBase) %>/login?role=SLOT_PROVIDER">媒体合作方入口 ↗</a>
+        <% } %>
+    </div>
+    <div class="flash-identity-bar">
+        <div class="flash-wrap identity-row">
+            <div class="identity-info">
+                <span class="dot <%= __uid.isEmpty() ? "off" : "" %>"></span>
+                <% if (!__uid.isEmpty()) { %>
+                <span>当前跨站访客 <span class="uid-chip"><%= Html.esc(__uid) %></span></span>
+                <span>闪光会把该标识带给广告平台，按你在星选商城的浏览兴趣匹配信息流广告</span>
+                <% } else { %>
+                <span><b>尚未关联电商身份</b>，信息流广告位暂时为空</span>
+                <span>从星选商城商品页点击「去媒体看专属广告」，或在这里输入访客标识</span>
+                <% } %>
+            </div>
+            <form class="uid-form" method="get" action="<%= Html.attr(request.getRequestURI()) %>">
+                <%
+                    Map<String, String[]> __params = request.getParameterMap();
+                    for (Map.Entry<String, String[]> __e : __params.entrySet()) {
+                        if ("uid".equals(__e.getKey())) continue;
+                        for (String __v : __e.getValue()) {
+                %>
+                <input type="hidden" name="<%= Html.attr(__e.getKey()) %>" value="<%= Html.attr(__v) %>">
+                <%
+                        }
+                    }
+                %>
+                <input type="text" name="uid" value="<%= Html.attr(__uid) %>" placeholder="访客标识，如 u_demo_lin"
+                       pattern="[A-Za-z0-9_.@\-]{1,64}" title="1-64 位字母、数字、下划线、点、@ 或短横线" required>
+                <button type="submit"><%= __uid.isEmpty() ? "关联身份" : "切换身份" %></button>
+            </form>
+        </div>
+    </div>
+</header>

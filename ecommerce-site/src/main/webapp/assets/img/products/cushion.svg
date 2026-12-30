@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffeadb"/>
+      <stop offset=".55" stop-color="#f7c6a8"/>
+      <stop offset="1" stop-color="#de9473"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".25" cy=".18" r=".6">
+      <stop offset="0" stop-color="#fffaf4" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#fffaf4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="compact" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff4e7"/>
+      <stop offset=".48" stop-color="#f0c6ad"/>
+      <stop offset="1" stop-color="#a9654e"/>
+    </linearGradient>
+    <linearGradient id="pan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8dfcc"/>
+      <stop offset="1" stop-color="#c98366"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <rect width="640" height="480" fill="url(#glow)"/>
+  <circle cx="512" cy="366" r="172" fill="#b5664e" opacity=".14"/>
+  <circle cx="132" cy="106" r="90" fill="none" stroke="#fffdf8" stroke-opacity=".55" stroke-width="2"/>
+  <path d="M78 126h108M132 72v108" stroke="#fffdf8" stroke-opacity=".35" stroke-width="2"/>
+  <ellipse cx="330" cy="414" rx="190" ry="19" fill="#7c4432" opacity=".2"/>
+  <g>
+    <ellipse cx="318" cy="266" rx="168" ry="150" fill="#9a5945" opacity=".22"/>
+    <ellipse cx="318" cy="252" rx="166" ry="146" fill="url(#compact)"/>
+    <ellipse cx="318" cy="240" rx="141" ry="121" fill="#f5d5bd"/>
+    <ellipse cx="318" cy="236" rx="120" ry="102" fill="url(#pan)"/>
+    <ellipse cx="318" cy="232" rx="91" ry="76" fill="#d79779" opacity=".66"/>
+    <ellipse cx="284" cy="194" rx="42" ry="23" fill="#fff8ef" opacity=".3" transform="rotate(-28 284 194)"/>
+    <path d="M296 344c27 11 58 11 86-2" fill="none" stroke="#fff6ec" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <circle cx="318" cy="106" r="20" fill="#f8dfcc" stroke="#fff4e9" stroke-width="3"/>
+    <circle cx="318" cy="106" r="7" fill="#c98a6c"/>
+  </g>
+  <g>
+    <rect x="430" y="86" width="102" height="178" rx="20" fill="#fff1e3" stroke="#ecc7b3" stroke-width="2" transform="rotate(12 481 175)"/>
+    <rect x="443" y="104" width="76" height="38" rx="12" fill="#eeb28f" transform="rotate(12 481 175)"/>
+    <path d="M454 170h62M454 190h45M454 210h52" stroke="#c9957b" stroke-width="4" stroke-linecap="round" opacity=".65" transform="rotate(12 481 175)"/>
+  </g>
+  <g fill="#fff8ef" opacity=".8">
+    <circle cx="94" cy="326" r="5"/><circle cx="132" cy="360" r="3"/><circle cx="548" cy="88" r="3"/>
+  </g>
+  <text x="40" y="446" fill="#fffaf4" opacity=".8" font-family="Segoe UI, Arial, sans-serif" font-size="11" letter-spacing="3">STAR MALL · BEAUTY</text>
+</svg>

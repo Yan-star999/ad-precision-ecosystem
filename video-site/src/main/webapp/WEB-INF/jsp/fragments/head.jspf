@@ -1,0 +1,17 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="com.adcloud.common.util.Html" %>
+<%
+    String __pageTitle = (String) request.getAttribute("pageTitle");
+    if (__pageTitle == null || __pageTitle.isEmpty()) {
+        __pageTitle = "映界视频";
+    }
+%>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= Html.esc(__pageTitle) %></title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/video.css">
+</head>
+<body>

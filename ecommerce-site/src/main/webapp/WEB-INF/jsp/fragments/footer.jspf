@@ -1,0 +1,29 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%
+    String __ctx = request.getContextPath();
+%>
+<footer class="site-footer">
+    <div class="wrap">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <span class="brand-mark" style="width:31px;height:31px;font-size:17px">S</span>
+                <div>
+                    <b>星选商城 StarMall</b>
+                    <div style="margin-top:2px;color:#ad9e8e;font-size:10.5px">让好物被看见，也让广告更懂你</div>
+                </div>
+            </div>
+            <div class="footer-links">
+                <a href="<%= __ctx %>/">商城首页</a>
+                <a href="<%= __ctx %>/footprints">浏览足迹</a>
+                <a href="<%= __ctx %>/merchant/login">商家中心</a>
+                <a href="<%= __ctx %>/login">用户登录</a>
+            </div>
+        </div>
+        <div class="footer-note">
+            星选商城是「多站点广告精准投放生态圈」中的电商会员，拥有独立站点与独立 MySQL 数据库。
+            商品浏览行为通过带签名的开放 API 实时上报广告平台；广告素材与移动端展示由广告平台及其媒体会员完成，商城后台不与其他站点共享数据库。
+        </div>
+    </div>
+</footer>
+</body>
+</html>

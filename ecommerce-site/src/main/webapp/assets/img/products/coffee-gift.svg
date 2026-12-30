@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#20362b"/>
+      <stop offset=".52" stop-color="#3f583d"/>
+      <stop offset="1" stop-color="#b08b55"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".76" cy=".2" r=".64">
+      <stop offset="0" stop-color="#ffd994" stop-opacity=".44"/>
+      <stop offset="1" stop-color="#ffd994" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0dfbd"/>
+      <stop offset=".55" stop-color="#d2b582"/>
+      <stop offset="1" stop-color="#94734c"/>
+    </linearGradient>
+    <linearGradient id="bag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff3db"/>
+      <stop offset=".6" stop-color="#e2c8a0"/>
+      <stop offset="1" stop-color="#a27f56"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" fill="url(#bg)"/>
+  <rect width="640" height="480" fill="url(#glow)"/>
+  <circle cx="122" cy="366" r="164" fill="#101e15" opacity=".36"/>
+  <circle cx="514" cy="116" r="98" fill="none" stroke="#ffe9c0" stroke-opacity=".2" stroke-width="2"/>
+  <circle cx="514" cy="116" r="62" fill="none" stroke="#ffe9c0" stroke-opacity=".12" stroke-width="2"/>
+  <ellipse cx="326" cy="424" rx="224" ry="19" fill="#0c160e" opacity=".48"/>
+  <g transform="rotate(-3 320 250)">
+    <rect x="152" y="188" width="322" height="216" rx="18" fill="url(#box)"/>
+    <rect x="138" y="162" width="350" height="52" rx="16" fill="#f2e3c6"/>
+    <rect x="286" y="162" width="54" height="242" fill="#cc8e52"/>
+    <rect x="138" y="176" width="350" height="21" fill="#e7cfa8"/>
+    <path d="M312 164c-28-33-76-32-78-2 30 11 56 7 78 2Zm0 0c30-33 76-32 78-2-28 12-56 7-78 2Z" fill="#d4a86a"/>
+    <circle cx="315" cy="164" r="17" fill="#c18c4e"/>
+    <rect x="186" y="234" width="82" height="116" rx="12" fill="url(#bag)" transform="rotate(-7 227 292)"/>
+    <rect x="191" y="254" width="72" height="35" rx="8" fill="#7f5d3d" opacity=".72" transform="rotate(-7 227 292)"/>
+    <path d="M208 306h44M208 322h33" stroke="#8e6a45" stroke-width="4" stroke-linecap="round" opacity=".65" transform="rotate(-7 227 292)"/>
+    <rect x="382" y="242" width="62" height="90" rx="12" fill="url(#bag)" transform="rotate(8 413 287)"/>
+    <rect x="390" y="260" width="47" height="27" rx="7" fill="#7f5d3d" opacity=".72" transform="rotate(8 413 287)"/>
+    <circle cx="426" cy="338" r="14" fill="#f6e4c5" opacity=".7"/>
+    <text x="196" y="385" fill="#7a5b3d" font-family="Georgia, serif" font-size="18" font-weight="700">MORNING</text>
+  </g>
+  <g fill="#ffe6ba" opacity=".65">
+    <ellipse cx="102" cy="118" rx="22" ry="15" transform="rotate(-25 102 118)"/>
+    <ellipse cx="146" cy="92" rx="19" ry="13" transform="rotate(20 146 92)"/>
+    <ellipse cx="554" cy="346" rx="22" ry="15" transform="rotate(40 554 346)"/>
+    <ellipse cx="584" cy="300" rx="17" ry="12" transform="rotate(-15 584 300)"/>
+  </g>
+  <text x="40" y="446" fill="#fff0d4" opacity=".5" font-family="Segoe UI, Arial, sans-serif" font-size="11" letter-spacing="3">STAR MALL · COFFEE GIFT</text>
+</svg>

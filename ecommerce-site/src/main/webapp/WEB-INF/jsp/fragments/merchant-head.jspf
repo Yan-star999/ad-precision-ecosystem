@@ -1,0 +1,29 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="java.util.Map, com.adcloud.common.util.Html" %>
+<%
+    Map<String, Object> __merchant = (Map<String, Object>) session.getAttribute("merchant");
+    String __ctx = request.getContextPath();
+    String __platformBase = request.getAttribute("platformBase") == null ? "" : String.valueOf(request.getAttribute("platformBase"));
+    String __active = request.getAttribute("merchantNav") == null ? "" : String.valueOf(request.getAttribute("merchantNav"));
+    request.setAttribute("platformBase", __platformBase);
+%>
+<header class="site-head merchant-head">
+    <div class="wrap nav-main">
+        <a class="brand" href="<%= __ctx %>/merchant">
+            <span class="brand-mark">S</span>
+            <span class="brand-text"><b>星选商城</b><span>MERCHANT CENTER</span></span>
+        </a>
+        <% if (__merchant != null) { %>
+        <div class="merchant-context">商家中心<b><%= Html.esc(__merchant.get("shop_name")) %></b></div>
+        <nav class="merchant-links">
+            <a class="<%= "products".equals(__active) ? "active" : "" %>" href="<%= __ctx %>/merchant">商品管理</a>
+            <a class="<%= "ads".equals(__active) ? "active" : "" %>" href="<%= __ctx %>/merchant/ads">广告投放</a>
+            <% if (!__platformBase.isEmpty()) { %>
+            <a class="platform-link" target="_blank" rel="noopener" href="<%= Html.attr(__platformBase) %>/login?role=ADVERTISER">打开广告平台 ↗</a>
+            <% } %>
+            <a href="<%= __ctx %>/">返回商城</a>
+            <a href="<%= __ctx %>/logout">退出</a>
+        </nav>
+        <% } %>
+    </div>
+</header>

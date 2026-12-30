@@ -1,0 +1,14 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="com.adcloud.common.util.Html" %>
+<%
+    String __flashMessage = (String) session.getAttribute("flash");
+    String __flashType = (String) session.getAttribute("flashType");
+    if (__flashMessage != null) {
+        session.removeAttribute("flash");
+        session.removeAttribute("flashType");
+%>
+<div class="flash flash-<%= Html.esc(__flashType == null ? "warning" : __flashType) %>" role="status">
+    <div><%= Html.esc(__flashMessage) %></div>
+    <button type="button" onclick="this.parentElement.remove()" aria-label="关闭">×</button>
+</div>
+<% } %>

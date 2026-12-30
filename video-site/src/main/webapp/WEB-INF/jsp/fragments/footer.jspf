@@ -1,0 +1,29 @@
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page import="com.adcloud.common.util.Html" %>
+<%
+    String __ctx = request.getContextPath();
+    String __platformBase = request.getAttribute("platformBase") == null ? "" : String.valueOf(request.getAttribute("platformBase"));
+%>
+<footer class="v-footer">
+    <div class="v-wrap">
+        <div class="v-footer-main">
+            <div class="v-footer-brand">
+                <span class="v-mark">映</span>
+                <b>映界视频 Screen</b>
+            </div>
+            <div class="v-footer-links">
+                <a href="<%= __ctx %>/">映界首页</a>
+                <% if (!__platformBase.isEmpty()) { %>
+                <a target="_blank" rel="noopener" href="<%= Html.attr(__platformBase) %>/login?role=SLOT_PROVIDER">广告位提供者后台 ↗</a>
+                <a target="_blank" rel="noopener" href="<%= Html.attr(__platformBase) %>/">广告平台 ↗</a>
+                <% } %>
+            </div>
+        </div>
+        <div class="v-footer-note">
+            映界是一个独立的短视频媒体站点，拥有自己的内容数据库与广告日志。页面中的前贴片广告由广告平台按访客兴趣返回，曝光与点击由映界服务端回传平台；映界不直接读取电商网站或广告平台数据库。
+        </div>
+    </div>
+</footer>
+<script src="<%= __ctx %>/assets/js/ads.js"></script>
+</body>
+</html>
